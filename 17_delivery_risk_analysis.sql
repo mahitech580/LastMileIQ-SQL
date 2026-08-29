@@ -1,0 +1,2 @@
+SET search_path TO lastmileiq;
+WITH x AS (SELECT o.order_id,o.status,COUNT(da.attempt_id) attempts,EXTRACT(HOUR FROM o.order_time) hour FROM orders o LEFT JOIN delivery_attempts da ON da.order_id=o.order_id GROUP BY o.order_id,o.status,o.order_time) SELECT *,CASE WHEN attempts>1 OR status IN('Failed','Returned') THEN 'HIGH' WHEN hour BETWEEN 18 AND 21 THEN 'MEDIUM' ELSE 'LOW' END risk_level FROM x;

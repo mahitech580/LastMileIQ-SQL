@@ -1,0 +1,2 @@
+SET search_path TO lastmileiq;
+SELECT cr.courier_id,cr.name,COUNT(DISTINCT ca.order_id) orders,COUNT(*) FILTER(WHERE o.status='Delivered') delivered,ROUND(AVG(r.distance_km),2) avg_route_km,ROUND(SUM(dc.courier_earning),2) earnings FROM couriers cr LEFT JOIN courier_assignments ca ON ca.courier_id=cr.courier_id LEFT JOIN orders o ON o.order_id=ca.order_id LEFT JOIN delivery_costs dc ON dc.order_id=o.order_id AND dc.courier_id=cr.courier_id LEFT JOIN routes r ON r.courier_id=cr.courier_id GROUP BY cr.courier_id,cr.name;

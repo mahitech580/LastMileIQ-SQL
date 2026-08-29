@@ -1,0 +1,10 @@
+SET search_path TO lastmileiq;
+ALTER TABLE orders ADD CONSTRAINT fk_orders_customer FOREIGN KEY (customer_id) REFERENCES customers(customer_id);
+ALTER TABLE courier_assignments ADD CONSTRAINT fk_assignment_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE courier_assignments ADD CONSTRAINT fk_assignment_courier FOREIGN KEY (courier_id) REFERENCES couriers(courier_id);
+ALTER TABLE route_stops ADD CONSTRAINT fk_stop_route FOREIGN KEY (route_id) REFERENCES routes(route_id);
+ALTER TABLE route_stops ADD CONSTRAINT fk_stop_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE delivery_attempts ADD CONSTRAINT fk_attempt_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE delivery_attempts ADD CONSTRAINT fk_attempt_courier FOREIGN KEY (courier_id) REFERENCES couriers(courier_id);
+ALTER TABLE delivery_costs ADD CONSTRAINT fk_cost_order FOREIGN KEY (order_id) REFERENCES orders(order_id);
+ALTER TABLE delivery_costs ADD CONSTRAINT fk_cost_courier FOREIGN KEY (courier_id) REFERENCES couriers(courier_id);
